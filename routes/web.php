@@ -3,9 +3,15 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
 
 Route::get('/about', function () {
-    return view('about');
+    return view('about', [ 'nama' => 'Zaky Madilau Barus' ]);
 });
+
+// buat 2 rute baru
+// 1. /blog
+// 2 buah artikel, judul dan isi
+// 2. /contact
+// nama, email, pesan
