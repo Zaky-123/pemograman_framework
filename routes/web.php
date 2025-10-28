@@ -1,22 +1,34 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\PositionController;
+use App\Http\Controllers\SalaryController;
+use App\Http\Controllers\AttendanceController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    return view('auth.register');
 });
 
-Route::get('/about', function () {
-    return view('about', [ 'nama' => 'Zaky Madilau Barus' ]);
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/blog', function () {
-    return view('blog');
+Route::middleware(['auth'])->group(function () {
+    Route::resource('employees', App\Http\Controllers\EmployeeController::class);
+    Route::resource('departments', DepartmentController::class);
+    Route::resource('positions', PositionController::class);
+    Route::resource('salaries', SalaryController::class);
+    Route::resource('attendance', AttendanceController::class);
 });
 
-Route::get('/contact', function () {
-    return view('contact');
-});
 
-Route::resource('employees',EmployeeController::class);
+require __DIR__.'/auth.php';
