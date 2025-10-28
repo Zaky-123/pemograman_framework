@@ -88,9 +88,12 @@
                 <label for="jabatan_id" class="block font-semibold text-gray-700">Jabatan</label>
                 <select id="jabatan_id" name="jabatan_id"
                         class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
-                    <option value="1" {{ old('jabatan_id') == 1 ? 'selected' : '' }}>Manager</option>
-                    <option value="2" {{ old('jabatan_id') == 2 ? 'selected' : '' }}>Staff</option>
-                    <option value="3" {{ old('jabatan_id') == 3 ? 'selected' : '' }}>Magang</option>
+                    <option value="">-- Pilih Jabatan --</option>
+                    @foreach($positions as $position)
+                        <option value="{{ $position->id }}" {{ old('position_id') == $position->id ? 'selected' : '' }}>
+                            {{ $position->nama_jabatan }}
+                        </option>
+                    @endforeach
                 </select>
             </div>
 

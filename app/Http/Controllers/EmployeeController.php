@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\Department;
+use App\Models\Position;
 use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
@@ -17,7 +18,8 @@ class EmployeeController extends Controller
     public function create()
     {
         $departments = Department::all();
-        return view('employee.create', compact('departments'));
+        $positions = Position::all();
+        return view('employee.create', compact('departments','positions'));
     }
 
     public function store(Request $request)
@@ -31,7 +33,7 @@ class EmployeeController extends Controller
             'tanggal_masuk' => 'required|date',
             'status'        => 'required|in:aktif,nonaktif',
             'department_id' => 'required|integer|exists:departments,id',
-            'jabatan_id'    => 'required|integer',
+            'jabatan_id'    => 'required|exists:positions,id',
         ]);
 
         Employee::create($request->only([
